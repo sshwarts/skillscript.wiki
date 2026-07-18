@@ -1,1 +1,24 @@
-Welcome to the skillscript wiki!
+# Skillscript — What's New
+
+Pragmatic, task-oriented notes on each release: *what changed, why you'd care, and how to use it.* This is the friendly companion to the [CHANGELOG](https://github.com/sshwarts/skillscript/blob/main/CHANGELOG.md) — the CHANGELOG is the terse authoritative record (every change + its upgrade impact); these pages are the "here's the feature, here's how you'd actually use it" walkthrough.
+
+If you're deciding whether a release matters to you, **start here**. If you need the exact list of what changed, read the CHANGELOG.
+
+## Release notes
+
+Newest first. Each page covers the problem a release solves, the few things you can now do, a copy-paste example, and the gotchas.
+
+- **[0.35.0 — Deadlines & cancellation](0.35.0)** — bound a whole run in wall-clock time; real cancellation, not race-and-abandon.
+- **[0.34.0 — REST-backed connectors + secret hardening](0.34.0)** — a plain REST API is a first-class connector (no MCP server needed); shell ops no longer leak secrets into child processes.
+
+## Feature guides
+
+Deeper how-tos for individual capabilities, independent of the release they shipped in.
+
+- **[Tagging skills (`# Tags:`)](Skill-Tags)** — organize and find skills; group a big skill menu into families.
+
+## Where else to look
+
+- **Language reference** — the canonical spec (syntax, ops, semantics): [`docs/language-reference.md`](https://github.com/sshwarts/skillscript/blob/main/docs/language-reference.md)
+- **Adopter playbook** — wiring substrates, security boundaries, running as a service: [`docs/adopter-playbook.md`](https://github.com/sshwarts/skillscript/blob/main/docs/adopter-playbook.md)
+- **`help({topic})`** — the language surface, reachable from your agent over MCP (`ops`, `frontmatter`, `connectors`, `lint-codes`, `error-handling`).
