@@ -8,6 +8,7 @@ If you're deciding whether a release matters to you, **start here**. If you need
 
 Newest first. Each page covers the problem a release solves, the few things you can now do, a copy-paste example, and the gotchas.
 
+- **[0.36.0 — Autonomous-fire failure supervision](0.36.0)** — a cron/event run fails; the runtime pushes it to a handler skill instead of leaving it in a trace nobody reads.
 - **[0.35.0 — Deadlines & cancellation](0.35.0)** — bound a whole run in wall-clock time; real cancellation, not race-and-abandon.
 - **[0.34.0 — REST-backed connectors + secret hardening](0.34.0)** — a plain REST API is a first-class connector (no MCP server needed); shell ops no longer leak secrets into child processes.
 
