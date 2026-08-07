@@ -8,6 +8,7 @@ If you're deciding whether a release matters to you, **start here**. If you need
 
 Newest first. Each page covers the problem a release solves, the few things you can now do, a copy-paste example, and the gotchas.
 
+- **[0.39.1 — HTTP MCP connectors recover from a bad moment](0.39.1)** — a transient network blip during a connector's handshake no longer wedges it until a runtime restart; it recovers on the next call.
 - **[0.39.0 — `# OnError:` is gone (and it never worked)](0.39.0)** — the inert error-handler header is removed; a skill carrying it now fails to compile with a pointer to `else:` / `(fallback:)`. **BREAKING** only if you used it.
 - **[0.38.0 — Line-slicing and field-projection filters](0.38.0)** — `tail`/`head`/`lines` to slice a log without a shell binary; `pluck` to project a field from a list of records for clean dedup.
 - **[0.37.0 — Bounding external work: the right lever](0.37.0)** — per-leg `timeout=` + `(fallback:)` for a partial-tolerant gather, vs. the whole-run `# Deadline:` cap.
