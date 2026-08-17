@@ -8,6 +8,7 @@ If you're deciding whether a release matters to you, **start here**. If you need
 
 Newest first. Each page covers the problem a release solves, the few things you can now do, a copy-paste example, and the gotchas.
 
+- **[0.39.3 — "Couldn't tell" no longer means "no"](0.39.3)** — a store outage stops reading as a negative answer: `skillfile delete` fails closed (and now detects the `$ execute_skill name="…"` reference form it used to miss), and composition / lint / promote report "store unreachable" instead of "not found" / "typo" / "no valid signature".
 - **[0.39.2 — A silently truncated argument, fixed](0.39.2)** — a `$` dispatch value containing a double-quote (or unquoted whitespace) no longer silently truncates the argument; kwargs are parsed before substitution.
 - **[0.39.1 — HTTP MCP connectors recover from a bad moment](0.39.1)** — a transient network blip during a connector's handshake no longer wedges it until a runtime restart; it recovers on the next call.
 - **[0.39.0 — `# OnError:` is gone (and it never worked)](0.39.0)** — the inert error-handler header is removed; a skill carrying it now fails to compile with a pointer to `else:` / `(fallback:)`. **BREAKING** only if you used it.
