@@ -8,6 +8,7 @@ If you're deciding whether a release matters to you, **start here**. If you need
 
 Newest first. Each page covers the problem a release solves, the few things you can now do, a copy-paste example, and the gotchas.
 
+- **[0.40.0 — A condition that can't read a field now says so](0.40.0)** — an unresolved reference inside an `if` used to evaluate as false, so "the field is missing" and "the field says no" were the same answer; it now raises. Note the direction: `not` and `!=` conditions used to *run* their branch on an unreadable field. **BREAKING** only where a field is genuinely absent at runtime.
 - **[0.39.4 — Assigning a list of records no longer breaks it](0.39.4)** — `$set ITEMS = ${records}` used to shred a list of objects into text fragments, so a later `foreach` couldn't read any field; objects were mangled the same way. **BREAKING** only for bare numeric `# Vars:` lists, which now hold numbers instead of text.
 - **[0.39.3 — "Couldn't tell" no longer means "no"](0.39.3)** — a store outage stops reading as a negative answer: `skillfile delete` fails closed (and now detects the `$ execute_skill name="…"` reference form it used to miss), and composition / lint / promote report "store unreachable" instead of "not found" / "typo" / "no valid signature".
 - **[0.39.2 — A silently truncated argument, fixed](0.39.2)** — a `$` dispatch value containing a double-quote (or unquoted whitespace) no longer silently truncates the argument; kwargs are parsed before substitution.
