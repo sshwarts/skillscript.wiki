@@ -8,6 +8,7 @@ If you're deciding whether a release matters to you, **start here**. If you need
 
 Newest first. Each page covers the problem a release solves, the few things you can now do, a copy-paste example, and the gotchas.
 
+- **[0.40.2 — Event-fired skills know they were event-fired, and triggers get a help topic](0.40.2)** — inside a skill fired by `POST /event`, `${TRIGGER_TYPE}` read `inline` (like a direct call) and `${TRIGGER_PAYLOAD}` was empty; now `event` and the event_name. New `help({topic: "triggers"})` covers sources, the `/event` shape, what a fired skill can read, and poll/push/stall-guard recipes. No action needed.
 - **[0.40.1 — `|fallback:` works wherever you put it, and the reference is current again](0.40.1)** — putting `|fallback:` *after* another filter suppressed 0.40.0's raise without supplying the fallback value; fixed, along with `in`'s left-hand side and the empty-value predicate. Also: the language reference shipped in the package had been stale since July and is regenerated — if you wrote a `not in` de-duplication check against it, re-read that section.
 - **[0.40.0 — A condition that can't read a field now says so](0.40.0)** — an unresolved reference inside an `if` used to evaluate as false, so "the field is missing" and "the field says no" were the same answer; it now raises. Note the direction: `not` and `!=` conditions used to *run* their branch on an unreadable field. **BREAKING** only where a field is genuinely absent at runtime.
 - **[0.39.4 — Assigning a list of records no longer breaks it](0.39.4)** — `$set ITEMS = ${records}` used to shred a list of objects into text fragments, so a later `foreach` couldn't read any field; objects were mangled the same way. **BREAKING** only for bare numeric `# Vars:` lists, which now hold numbers instead of text.
@@ -31,4 +32,4 @@ Deeper how-tos for individual capabilities, independent of the release they ship
 
 - **Language reference** — the canonical spec (syntax, ops, semantics): [`docs/language-reference.md`](https://github.com/sshwarts/skillscript/blob/main/docs/language-reference.md)
 - **Adopter playbook** — wiring substrates, security boundaries, running as a service: [`docs/adopter-playbook.md`](https://github.com/sshwarts/skillscript/blob/main/docs/adopter-playbook.md)
-- **`help({topic})`** — the language surface, reachable from your agent over MCP (`ops`, `frontmatter`, `connectors`, `lint-codes`, `error-handling`).
+- **`help({topic})`** — the language surface, reachable from your agent over MCP (`ops`, `frontmatter`, `connectors`, `lint-codes`, `error-handling`, `triggers`).
